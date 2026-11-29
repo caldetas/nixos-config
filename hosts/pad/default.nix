@@ -32,7 +32,7 @@
     default = 0;
   };
   boot.kernelParams = [
-    "video=DSI-1:panel_orientation=right_side_up" # or "right_side_up" — try both
+    "video=DSI-1:panel_orientation=right_side_up"
     "fbcon=rotate:1"
     "ignore_loglevel"
   ];
