@@ -64,6 +64,7 @@
       ExecStart = lib.mkForce (pkgs.writeShellScript "mount-backup" ''
         ${pkgs.coreutils}/bin/mkdir -p /mnt/backup  || true
         ${pkgs.sshfs}/bin/sshfs \
+          -p 23 \
           -o IdentityFile=/root/.ssh/hetzner_box_ed25519 \
           -o reconnect \
           -o allow_other \
