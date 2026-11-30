@@ -52,6 +52,29 @@
     "/sys/devices/pci0000:00/0000:00:17.1/i2c_designware.3/i2c-3/i2c-10EC5280:00/iio:device0/buffer"
   ];
   environment.systemPackages = with pkgs; [ xournalpp ];
+
+       # only mount backup when necessary, to prevent deletion errors
+      systemd.services.mount-backup = {
+      description = "Mount Hetzner Storage Box via SSHFS";
+      after = [ "network-online.target" ];
+      wants = [ "network-online.target" ];
+      wantedBy = [ "multi-user.target" ];
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+        ExecStart = lib.mkForce (pkgs.writeShellScript "mount-backup" ''
+          ${pkgs.coreutils}/bin/mkdir -p /mnt/backup
+          ${pkgs.sshfs}/bin/sshfs \
+            -o IdentityFile=/root/.ssh/hetzner_box_ed25519 \
+            -o reconnect \
+            -o allow_other \
+            -o uid=0 \
+            -o gid=0 \
+            -o StrictHostKeyChecking=no \
+            u497568@u497568.your-storagebox.de:/ /mnt/backup
+        '');
+      };
+      };
 }
 
 

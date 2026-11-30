@@ -101,6 +101,8 @@
           -o IdentityFile=/root/.ssh/hetzner_box_ed25519 \
           -o reconnect \
           -o allow_other \
+          -o uid=0 \
+          -o gid=0 \
           -o StrictHostKeyChecking=no \
           u497568@u497568.your-storagebox.de:/ /mnt/backup
       '');
