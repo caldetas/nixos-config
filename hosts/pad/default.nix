@@ -49,7 +49,7 @@
   }];
   hardware.sensor.iio.enable = true;
   systemd.services.iio-sensor-proxy.serviceConfig.ReadWritePaths = [
-    "/sys/bus/iio/devices/iio:device0/buffer"
+    "/sys/devices/pci0000:00/0000:00:17.1/i2c_designware.3/i2c-3/i2c-10EC5280:00/iio:device0/buffer"
   ];
   environment.systemPackages = with pkgs; [ xournalpp ];
 }
