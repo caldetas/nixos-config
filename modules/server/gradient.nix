@@ -62,37 +62,26 @@ with lib;
             project = "nix-fleet";
             created_by = "admin";
             repository = "https://github.com/${vars.user}/nixos-config.git";
-            wildcard = "packages.x86_64-linux.**,nixosConfigurations.*.config.system.build.toplevel";
+            git_host_connection = "github-${vars.user}";
+            report_status = true;
+            wildcard = [ "packages.x86_64-linux.**" "nixosConfigurations.*.config.system.build.toplevel" ];
             triggers = [
-              { type = "reporter_push"; integration = "github-${vars.user}"; config.branches = [ "master" ]; }
+              { type = "reporter_push"; config.branches = [ "master" ]; }
             ];
             actions = [
-              {
-                name = "report-status";
-                type = "git_host_status_report";
-                config.integration = "github-${vars.user}";
-              }
             ];
           };
           build = {
             project = "nix-fleet";
             created_by = "admin";
             repository = "https://github.com/${vars.user}/nixos-config.git";
-            wildcard = "packages.x86_64-linux.**,nixosConfigurations.*.config.system.build.toplevel";
+            git_host_connection = "github-${vars.user}";
+            report_status = true;
+            wildcard = [ "packages.x86_64-linux.**" "nixosConfigurations.*.config.system.build.toplevel" ];
             triggers = [
-              { type = "reporter_pull_request"; integration = "github-${vars.user}"; config.branches = [ ]; }
+              { type = "reporter_pull_request"; config.branches = [ ]; }
             ];
             actions = [
-              {
-                name = "report-status";
-                type = "git_host_status_report";
-                config.integration = "github-${vars.user}";
-              }
-              {
-                name = "flake-update";
-                type = "open_pr";
-                config.integration = "github-${vars.user}";
-              }
             ];
             flake_input_overrides = {
               "*".keep_url = true;
@@ -104,6 +93,15 @@ with lib;
           projects = [ "nix-fleet" ];
           token_file = "/run/secrets/gradient/workers-token";
         };
+        git_host_connections."github-${vars.user}" = {
+          owner = "instance";
+          git_host_type = "github";
+          installation_id = 183856560;
+          account_login = vars.user;
+          reports_status = true;
+          created_by = "admin";
+        };
+
       };
       githubApp = {
         enable = true;
