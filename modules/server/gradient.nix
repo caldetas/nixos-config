@@ -67,11 +67,6 @@ with lib;
               { type = "reporter_push"; integration = "github-${vars.user}"; config.branches = [ "master" ]; }
             ];
             actions = [
-              {
-                name = "report-status";
-                type = "git_host_status_report";
-                config.integration = "github-${vars.user}";
-              }
             ];
           };
           build = {
@@ -84,6 +79,9 @@ with lib;
             ];
             actions = [
             ];
+            flake_input_overrides = {
+              "*".keep_url = true;
+            };
           };
         };
         workers.vps = {
