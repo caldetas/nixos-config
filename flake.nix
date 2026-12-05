@@ -47,7 +47,7 @@
         inputs.home-manager.follows = "nixpkgs";
       };
       gradient = {
-        url = "github:wavelens/gradient/v2.1.0";
+        url = "github:wavelens/gradient/latest";
       };
     };
 
