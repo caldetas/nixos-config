@@ -88,15 +88,7 @@ with lib;
                 type = "git_host_status_report";
                 config.integration = "github-${vars.user}";
               }
-              {
-                name = "flake-update";
-                type = "open_pr";
-                config.integration = "github-${vars.user}";
-              }
             ];
-            flake_input_overrides = {
-              "*".keep_url = true;
-            };
           };
         };
         workers.vps = {
