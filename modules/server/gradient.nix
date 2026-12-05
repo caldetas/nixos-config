@@ -83,11 +83,6 @@ with lib;
               { type = "reporter_pull_request"; integration = "github-${vars.user}"; config.branches = [ ]; }
             ];
             actions = [
-              {
-                name = "report-status";
-                type = "git_host_status_report";
-                config.integration = "github-${vars.user}";
-              }
             ];
           };
         };
@@ -96,6 +91,15 @@ with lib;
           projects = [ "nix-fleet" ];
           token_file = "/run/secrets/gradient/workers-token";
         };
+        git_host_connections."github-${vars.user}" = {
+          owner = "instance";
+          git_host_type = "github";
+          installation_id = 183856560;
+          account_login = vars.user;
+          reports_status = true;
+          created_by = "admin";
+        };
+
       };
       githubApp = {
         enable = true;
