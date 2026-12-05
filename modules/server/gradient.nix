@@ -62,6 +62,8 @@ with lib;
             project = "nix-fleet";
             created_by = "admin";
             repository = "https://github.com/${vars.user}/nixos-config.git";
+            git_host_connection = "github-${vars.user}";
+            report_status = true;
             wildcard = [ "packages.x86_64-linux.**" "nixosConfigurations.*.config.system.build.toplevel" ];
             triggers = [
               { type = "reporter_push"; config.branches = [ "master" ]; }
@@ -73,6 +75,8 @@ with lib;
             project = "nix-fleet";
             created_by = "admin";
             repository = "https://github.com/${vars.user}/nixos-config.git";
+            git_host_connection = "github-${vars.user}";
+            report_status = true;
             wildcard = [ "packages.x86_64-linux.**" "nixosConfigurations.*.config.system.build.toplevel" ];
             triggers = [
               { type = "reporter_pull_request"; config.branches = [ ]; }
