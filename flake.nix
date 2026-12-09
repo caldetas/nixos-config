@@ -49,9 +49,13 @@
       gradient = {
         url = "github:wavelens/gradient/latest";
       };
+        nixos-wsl = {
+          url = "github:nix-community/NixOS-WSL";
+          inputs.nixpkgs.follows = "nixpkgs";
+        };
     };
 
-  outputs = inputs @ { self, nixpkgs, nixpkgs-stable, nixpkgs-unstable, home-manager, nur, nixgl, hyprland, plasma-manager, sops-nix, gradient, disko, ... }: # Function telling flake which inputs to use
+  outputs = inputs @ { self, nixpkgs, nixpkgs-stable, nixpkgs-unstable, home-manager, nur, nixgl, hyprland, plasma-manager, sops-nix, gradient, nixos-wsl, disko, ... }: # Function telling flake which inputs to use
     let
       vars = {
         # Variables Used In Flake
@@ -68,7 +72,7 @@
         # NixOS Configurations
         import ./hosts {
           inherit (nixpkgs) lib;
-          inherit inputs nixpkgs nixpkgs-unstable nixpkgs-stable home-manager nur hyprland plasma-manager vars sops-nix gradient disko; # Inherit inputs
+          inherit inputs nixpkgs nixpkgs-unstable nixpkgs-stable home-manager nur hyprland plasma-manager vars sops-nix gradient nixos-wsl disko; # Inherit inputs
         }
       );
 
