@@ -25,6 +25,6 @@
   ./server.nix
   ./sops.nix
   ./sxhkd.nix
-  ./vpsfreectl.nix
+  #./vpsfreectl.nix
 ]
 
