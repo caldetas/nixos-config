@@ -12,32 +12,10 @@
       ../configuration-server.nix
       ../../modules/desktops/virtualisation/docker.nix
     ]
-    #    ++
-    #    ()
   ;
-
-
-
-  # To allow you to properly use and access your VPS via SSH, we enable the OpenSSH server and
-  # grant you root access. This is just our default configuration, you are free to remove root
-  # access, create your own users and further secure your server.
-
-  services.openssh = {
-    settings.PermitRootLogin = "prohibit-password";
-    authorizedKeysInHomedir = true;
-  };
-  networking.firewall.allowedTCPPorts = [ 22 80 443 ];
-  # Under normal circumstances we would listen to your server's cloud-init callback and mark the server
-  # as installed at this point. As we don't deliver cloud-init with NixOS we have to use a workaround
-  # to indicate that your server is successfully installed. You can remove the cronjob after the server
-  # has been started the first time. It's no longer needed.
-
-  services.cron.enable = true;
-
-  # Please remove the hardcoded password from the configuration and set
-  # the password using the " passwd " command after the first boot.
-
   server.enable = true;
+  boot.loader.grub.enable = true;
+  boot.loader.grub.devices = [ "/dev/sda" ];
 }
 
 
