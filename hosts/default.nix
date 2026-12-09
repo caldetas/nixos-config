@@ -97,4 +97,10 @@ in
       second = "";
       third = "";
     } [ ];
+  burro = makeHost "burro" "burro"
+    {
+      main = "";
+      second = "";
+      third = "";
+    } [ ];
 }
