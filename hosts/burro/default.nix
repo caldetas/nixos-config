@@ -20,8 +20,6 @@
   # Existing server configuration
   server.enable = true;
 
-  dconf.enable = lib.mkForce false;
-
 
   # Disable physical Wi-Fi management
   networking.wireless.enable = lib.mkForce false;
