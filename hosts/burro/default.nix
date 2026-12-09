@@ -28,4 +28,6 @@
 
   # Disable WPA Supplicant
   systemd.services.wpa_supplicant.enable = lib.mkForce false;
+
+  home-manager.users.${vars.user}.dconf.enable = lib.mkForce false;
 }
