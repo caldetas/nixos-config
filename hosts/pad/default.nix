@@ -41,6 +41,7 @@
 
   # Enable Desktop Environment.
   gnome.enable = true;
+  programs.vscode.enable = true;
 
   # smaller swap due to limited space
   swapDevices = lib.mkForce [{
