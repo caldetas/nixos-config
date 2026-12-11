@@ -72,7 +72,6 @@
   gnome.enable = true;
   #hyprland.enable = true;
   #  bspwm.enable = true;
-  #laptop.enable = true;                     # Laptop Modules
 
 
   #  # Enable CUPS to print documents.
