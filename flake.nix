@@ -12,8 +12,8 @@
   inputs = # References Used by Flake
     {
       nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-      nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
-      nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-26.05";
+      nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
+      nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
       sops-nix.url = "github:Mic92/sops-nix"; # Sops Nix Secure Secretes Manager
       disko.url = "github:nix-community/disko";
 
@@ -23,35 +23,12 @@
         url = "github:nix-community/home-manager";
         inputs.nixpkgs.follows = "nixpkgs";
       };
-
-      nur = {
-        # NUR Community Packages
-        url = "github:nix-community/NUR"; # Requires "nur.nixosModules.nur" to be added to the host modules
-      };
-
-      nixgl = {
-        # Fixes OpenGL With Other Distros.
-        url = "github:guibou/nixGL";
-        inputs.nixpkgs.follows = "nixpkgs";
-      };
-
-      hyprland = {
-        # Official Hyprland Flake
-        url = "git+https://github.com/hyprwm/Hyprland?submodules=1";
-      };
-
-      plasma-manager = {
-        # KDE Plasma User Settings Generator
-        url = "github:pjones/plasma-manager";
-        inputs.nixpkgs.follows = "nixpkgs";
-        inputs.home-manager.follows = "nixpkgs";
-      };
       gradient = {
         url = "github:wavelens/gradient/latest";
       };
     };
 
-  outputs = inputs @ { self, nixpkgs, nixpkgs-stable, nixpkgs-unstable, home-manager, nur, nixgl, hyprland, plasma-manager, sops-nix, gradient, disko, ... }: # Function telling flake which inputs to use
+  outputs = inputs @ { self, nixpkgs, nixpkgs-stable, nixpkgs-unstable, home-manager, sops-nix, gradient, disko, ... }: # Function telling flake which inputs to use
     let
       vars = {
         # Variables Used In Flake
@@ -68,7 +45,7 @@
         # NixOS Configurations
         import ./hosts {
           inherit (nixpkgs) lib;
-          inherit inputs nixpkgs nixpkgs-unstable nixpkgs-stable home-manager nur hyprland plasma-manager vars sops-nix gradient disko; # Inherit inputs
+          inherit inputs nixpkgs nixpkgs-unstable nixpkgs-stable home-manager vars sops-nix gradient disko; # Inherit inputs
         }
       );
 
@@ -76,7 +53,7 @@
         # Nix Configurations
         import ./nix {
           inherit (nixpkgs) lib;
-          inherit inputs nixpkgs nixpkgs-unstable nixpkgs-stable home-manager nixgl vars sops-nix;
+          inherit inputs nixpkgs nixpkgs-unstable nixpkgs-stable home-manager vars sops-nix;
         }
       );
     };

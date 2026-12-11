@@ -22,7 +22,6 @@
       # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ./nvidia.nix
-      ../../modules/desktops/virtualisation/docker.nix
       ../configuration-desktop.nix
     ];
 
@@ -73,7 +72,6 @@
   gnome.enable = true;
   #hyprland.enable = true;
   #  bspwm.enable = true;
-  #laptop.enable = true;                     # Laptop Modules
 
 
   #  # Enable CUPS to print documents.

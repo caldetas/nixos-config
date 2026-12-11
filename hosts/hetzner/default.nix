@@ -9,7 +9,6 @@
       ./disko.nix
       ./nginx.nix
       ../configuration-server.nix
-      ../../modules/desktops/virtualisation/docker.nix
       (modulesPath + "/profiles/qemu-guest.nix")
     ];
 

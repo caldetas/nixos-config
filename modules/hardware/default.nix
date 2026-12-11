@@ -12,5 +12,4 @@
 
 [
   ./bluetooth.nix
-  ./power.nix
 ]
