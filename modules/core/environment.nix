@@ -52,8 +52,14 @@
     sops
     python3
     tmux
+    docker-compose
   ] ++ (with stable; [ audacity ]);
   nixpkgs.config.permittedInsecurePackages = [
     "jitsi-meet-1.0.9365"
   ];
+
+  virtualisation.docker.enable = true;
+
+  users.users.${vars.user}.extraGroups = [ "docker" ];
+
 }

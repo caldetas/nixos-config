@@ -9,7 +9,7 @@
 #           └─ default.nix
 #
 
-{ lib, inputs, nixpkgs, nixpkgs-stable, nixpkgs-unstable, home-manager, nur, hyprland, plasma-manager, vars, gradient, ... }:
+{ lib, inputs, nixpkgs, nixpkgs-stable, nixpkgs-unstable, home-manager, vars, gradient, ... }:
 
 let
   system = "x86_64-linux";
@@ -32,12 +32,9 @@ let
     lib.nixosSystem {
       inherit system;
       specialArgs = {
-        inherit inputs system unstable stable hyprland vars gradient;
+        inherit inputs system unstable stable vars gradient;
         host = {
           hostName = name;
-          mainMonitor = monitors.main;
-          secondMonitor = monitors.second;
-          thirdMonitor = monitors.third;
         };
       };
       modules = [
@@ -62,39 +59,19 @@ in
   #    } [ ];
 
   nixcz-ci = makeHost "nixcz-ci" "nixcz-ci"
-    {
-      main = "";
-      second = "";
-      third = "";
-    } [ ];
+    { } [ ];
 
 
   libelula = makeHost "libelula" "libelula"
-    {
-      main = "eDP-1";
-      second = "HDMI-A-1";
-      third = "";
-    } [ ];
+    { } [ ];
 
   onsite-gnome = makeHost "onsite-gnome" "onsite-gnome"
-    {
-      main = "eDP-1";
-      second = "DP-6";
-      third = "DP-8";
-    } [ ];
+    { } [ ];
 
 
   nixcz = makeHost "nixcz" "nixcz"
-    {
-      main = "";
-      second = "";
-      third = "";
-    } [ ];
+    { } [ ];
 
   pad = makeHost "pad" "pad"
-    {
-      main = "";
-      second = "";
-      third = "";
-    } [ ];
+    { } [ ];
 }
