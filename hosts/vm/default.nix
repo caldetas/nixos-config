@@ -19,7 +19,7 @@
     [
       # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      ../../modules/desktops/virtualisation/docker.nix
+      ../configuration-server.nix
     ] ++
     (import ../../modules/desktops ++
     import ../../modules/editors ++

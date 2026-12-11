@@ -12,16 +12,8 @@
       ./hardware-configuration.nix
       ./borg.nix
       ./nginx.nix
-      ../../modules/desktops/virtualisation/docker.nix
       ../configuration-server.nix
-    ] ++
-    (import ../../modules/desktops ++
-    import ../../modules/editors ++
-    import ../../modules/hardware ++
-    import ../../modules/programs ++
-    import ../../modules/services ++
-    import ../../modules/shell ++
-    import ../../modules/theming);
+    ];
 
 
   #NAS storage mount
