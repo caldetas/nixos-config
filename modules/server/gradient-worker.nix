@@ -1,14 +1,6 @@
-{ config, pkgs, vars, lib, gradient, ... }:
+{ config, pkgs, vars, lib, ... }:
 with lib;
 {
-  imports = [
-    gradient.nixosModules.default
-  ];
-  disabledModules = [
-    "services/continuous-integration/gradient/default.nix"
-    "services/continuous-integration/gradient/worker.nix"
-  ];
-
   options = {
     gradient-worker = {
       enable = mkOption {
