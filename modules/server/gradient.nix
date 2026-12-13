@@ -1,16 +1,6 @@
-{ config, pkgs, vars, lib, gradient, ... }:
+{ config, pkgs, vars, lib, ... }:
 with lib;
 {
-  imports = [
-    gradient.nixosModules.default
-    gradient.nixosModules.client # for pull-deploy
-  ];
-  disabledModules = [
-    "services/continuous-integration/gradient/default.nix"
-    "services/continuous-integration/gradient/worker.nix"
-  ];
-
-
   options = {
     gradient-ci = {
       enable = mkOption {
@@ -25,9 +15,14 @@ with lib;
       domain = "gradient.${vars.domain}";
       secrets.jwtFile = "/run/secrets/gradient/jwt";
       secrets.cryptFile = "/run/secrets/gradient/crypt";
+      secrets.githubAppPrivateKeyFile = "/run/secrets/gradient/github-app.pem";
+      secrets.githubAppWebhookSecretFile = "/run/secrets/gradient/github-app-webhook";
       postgres.enable = true;
       worker.enable = true;
-      proto.public = true;
+      nginx.exposeProto = true;
+      environmentVariables = {
+        GRADIENT_GITHUB_APP_ID = 5453140;
+      };
       state = {
         users.admin = {
           email = "info@${vars.domain}";
@@ -39,7 +34,7 @@ with lib;
           public = true;
           created_by = "admin";
           signing_key_file = "/run/secrets/gradient/cache-signing-file";
-          projects = [ "nix-fleet" ];
+          projects = [{ name = "nix-fleet"; }];
           upstream_caches = [
             {
               active = true;
@@ -102,12 +97,6 @@ with lib;
           created_by = "admin";
         };
 
-      };
-      githubApp = {
-        enable = true;
-        id = 5453140;
-        privateKeyFile = "/run/secrets/gradient/github-app.pem";
-        webhookSecretFile = "/run/secrets/gradient/github-app-webhook";
       };
     };
     services.postgresql.package = pkgs.postgresql_18;

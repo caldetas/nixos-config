@@ -1,6 +1,7 @@
 { config, pkgs, vars, lib, gradient, networking, host, ... }:
 with lib;
 {
+  # Nixpkgs integrates the server and worker modules, but not the pull-deploy client.
   imports = [
     gradient.nixosModules.client # for pull-deploy
   ];
