@@ -75,6 +75,7 @@ in
       unitConfig.ConditionPathExists = "/run/secrets/seafile/.env";
       serviceConfig = {
         WorkingDirectory = seafilePath;
+        ExecStartPre = "${pkgs.docker-compose}/bin/docker-compose pull";
         ExecStart = "${pkgs.docker-compose}/bin/docker-compose up";
         ExecStop = "${pkgs.docker-compose}/bin/docker-compose down";
         # Restart = "always";
