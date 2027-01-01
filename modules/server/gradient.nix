@@ -111,5 +111,8 @@ with lib;
       };
     };
     services.postgresql.package = pkgs.postgresql_19;
+    services.nginx.appendConfig = ''
+      worker_rlimit_nofile 32768;
+    '';
   };
 }
