@@ -42,7 +42,6 @@
   server.enable = true;
   jitsi.enable = true;
   gradient-ci.enable = true;
-  services.nginx.package = stable.nginx;
 
   networking.wireless.enable = lib.mkForce false; #todo delete, wpa was blocking rebuild
   systemd.services.NetworkManager-wait-online.enable = lib.mkForce false;

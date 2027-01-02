@@ -24,7 +24,7 @@
         inputs.nixpkgs.follows = "nixpkgs";
       };
       gradient = {
-        url = "github:wavelens/gradient/v2.1.1";
+        url = "github:wavelens/gradient/main";
       };
     };
 
